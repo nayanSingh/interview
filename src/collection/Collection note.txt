@@ -1,0 +1,335 @@
+
+  			Memory management 
+
+      Static - Compile time 		Dynamic - Runtime 
+ example - Array. 		  ex - Collection Framework - java's Data structure. 
+   int ar[500]; 
+
+ Array - it is the collection of similar kind of data items that share a 
+         common name. 
+  Adv - Arrays r used for memory management. 
+
+      we want to declare 500 vars - int a1,a2,a3,a4 - a500;
+      but with array we can declare in single line statement - int a[500]; 
+      elements -  a[0] to a[499];
+
+      but in VB array elements  ar[0] to ar[size];   - ar[10] , ar[0] to ar[10] = size + 1  
+ 
+  Major problem with array - static memory concept
+   (compile time memory allocation). 
+
+  Collections - collection of objects that share a common name. 
+  Major Adv of Collections - Dynamic Memory Management(Runtime) - Java's DS 
+
+  Object - it is root class of all classes in java( pre define/user define)
+           it can store any type of object. 
+ 
+  Q- can U show me all classes in java default inherit with Object class??
+ ans- yes, can display. 
+
+    for display class default inherit with object class or not - 
+
+    dos>javap A     - javap means - java print 
+       or
+    we can use - javadoc  - java documentation
+    
+    javadoc -d aa Calc1.java
+
+    - documentation created inside aa dir  
+
+    Collection type - in jdk>=1.5 - 2 types - Generics & Non Generics
+
+    Generics  - add in jdk1.5, Adv - single type value container
+                (specific object container like int, long, float,
+                 String, Date, double own object container(Student/Employee/product)).
+                for get value from Generic - no need of any type
+                casting & work without warnings. 
+
+          List<String> v = new ArrayList<String>();  - Generic , only for String type value container 
+          Vector<String> v = new Vector<String>();  - Generic - only for String 
+          
+          Vector<Integer> v = new Vector<Integer>();  - Generic , only for int values 
+          v.add(100);  v.add(200);  v.add(300); 
+        
+      for get -  int x = v.get(1);  x = 200; 
+
+    ** Generics like templates in C++.(C++ best book - Robort Lafore)
+         in C++ we have concept of Template class & Template functions.
+
+    Non Generics - can contain(store) any type of value(Object).
+    (OutDated)     for get values from non Generics we need to type
+                   casting & Non Generics work with warnings. 
+        for display warning - recompile with javac -Xlint option.
+          
+          javac -Xlint A.java
+
+        Vector v = new Vector();  - Non Generic work with warnings
+        v.add(new Integer(100)); 
+        v.add(new Integer(200)); 
+        for get -  int x = Integer.parseInt(v.get(1).toString());
+        LinkedList v = new LinkedList();  - Non Generic work with warnings
+
+        
+   Collections - Framework means - Collection Framework. 
+   Collection - interface, value container(read only ). 
+
+ for collections Framework -  we have java.util.*; package. it has - 
+
+  (Interface)
+    				Collections
+   (List)     (Set)     (Map)      (Enumeration)   (Iterator)    (Collection)
+ 
+ List(Sequential) - ArrayList + LinkedList  + Vector(Synchronized Collection)
+ Set(Unique - Remove all duplicate elements) - HashSet(Unordered) + TreeSet(Ordered/Sorted)
+ Map(can add elements with keyname) - HashMap(unordered) + TreeMap(Ordered) 
+                         + Hashtable(Unordered + Synchronized)
+
+read only collection - 
+
+ Enumeration - vector return all elements as Enumeration object
+     Enumeration e =  v.elements(); // e hold the all vector elements 
+ Iterator - ArrayList/LinkedList/Vector/Set(HashSet/TreeSet) / Map(TreeMap/HashMap/
+            Hashtable) - with all return all elements as Iterator
+            next() - forward only
+     Iterator e =  v.iterator();
+
+ ListIterator - ArrayList/LinkedList/Vector/Set(HashSet/TreeSet) / Map(TreeMap/HashMap/
+            Hashtable) - with all return all elements as Iterator
+              forward & back. 
+ 
+ common methods in collections - 
+
+   int size() - return size of collection
+
+      length - for findout the array length 
+      length() - for findout the String length 
+      size() - for findout the collection length 
+
+   void clear() - clear all elements
+         
+   Object[] toArray() - return all elements as object array 
+        if we use Generics then return the Generic type array .
+ 
+   boolean isEmpty() - return true if collection is empty else
+                       return false. 
+ 
+   Iterator iterator() - return all elements as Iterator object, 
+                         for - Vector, ArrayList, LinkedList, HashSet, 
+                         HashMap, Map. 
+
+ for findout the length in Java - 
+
+   length - findout the array length 
+   length() - find out the String length
+   size() - find out the collection length
+
+1- List Interface - can contain duplicate values & Sequential collection,
+   it has  -
+
+ 1- ArrayList - it is a kind of dynamic array, where we can add/remove elements
+          in runtime & it is Sequential & unsynchronized collection class .
+     or
+    Collection of elements(objects) that share a common name. where we can 
+    add/remove elements in runtime.  
+    it is Sequential & unsynchronized collection class .
+
+   Sequential - jis order me add karenge, usi order me add/get hoga
+
+   for sorting we can use - Collections.sort(ar); 
+
+   methods - 
+
+   void add(Object ob) - add element in array list
+   void addAll(Collection ob) - add collection in Array List
+   void addAll(int index,Collection ob) - add collection in Array List
+   void add(int index,Object ob) -- ADD NEW ELEMENT AT INDEX.
+     0 index means - 1st element - same as array concept.
+   Object get(int index) - return elements at index. 
+   int size()  - return size of ArrayList, common method for all collection classes
+   Iterator iterator() - return all elements as Iterator . 
+   boolean remove(Object ob); - remove object, if remove the true else false 
+   boolean remove(int index); - remove element at index
+   void clear() - clear all elements. common method for all collection classes.
+  
+  ** problem with ArrayList - unsynchronized Collection. 
+
+ Vector - it is a kind of dynamic Array, where we can add/remove elements in 
+   Run time. it is a Sequential & Synchronized collection class. it was the 
+   part of java1 collection but now part of java2 collection. 
+     or
+   Vector is the collection of objects/elements that share a common name.
+
+  Constructor - 
+
+   Vector() - vector create with default initialsize & default incremental capacity. 
+
+        Vector v = new Vector(); 
+        default initialsize - 10
+        default incremental capacity - 10
+        11th elements - add - capacity - 20
+        21th elements - add - capacity - 40
+        41th elements - add - capacity - 80
+        81th elements - add - capacity - 160
+
+
+     Vector(int initial,int incrementcapacity) - vector create with 
+     user initialsize & incremental capacity(according to need). 
+   
+       Vector v = new Vector(0,1);  - intial - 0 , incr - 1  
+
+  methods - 
+
+   void add(Object ob) - Java2 or void addElement(Object ob) - Java1
+   void remove(Object ob) - Java2 or void removeElement(Object ob) - Java1
+   void remove(int index) - remove element at index
+   void add(int index,Object ob) -- ADD NEW ELEMENT AT INDEX.
+   void removeAllElements() - remove all elements - Java1
+   void clear() - clear all elements. - Java2 
+   int size() - return size of Vector
+   Object elementAt(int index) - return element from index - in java1
+   Object get(int index) - return element from index - in java2
+   int capacity() - return capacity of Vector. 
+   void setSize() - set initialsize of vector.
+   Enumeration elements() - return all elements from vector
+   Iterator iterator() - return all elements as Iterator . 
+ 
+ 		ArrayList 		Vector 
+
+ * unsynchronized collection.     * synchronized Collection. 
+ * default incremental - just     * just double of Vector(initialcapacity double - 100%). 
+   half of ArrayList(50%)           & we can change also according to need.
+ * return all elements as -       * return all elements as - Enumeration - in java1
+   Iterator.                        now we can get with Iterator also.
+ * Part of java2 collection.      * part of java1 collection, but now
+                                    is part of java2 collection.
+
+   Adv with Vector - Synchronized Collection classes.
+   Prob. with Vector - pre allocation of memory, but vector 
+     create with arguments then no pre allocation of memory.
+ 
+        Vector v = new Vector(0,1);
+ 
+ LinkedList - it is a kind of dynamic array where we can 
+    add/remove elements with LIFO & FIFO method & it is 
+    Sequential + unsynchronized collection class .
+ 
+   it is the replacement of Stack & Queue of java1's collections.  
+
+  void add(Object ob)  /  void addLast(Object ob) - add element in last
+  void addFirst(Object ob) add element in 1st
+  void add(int index,Object ob) - add element at index 
+  Object getFirst() - get 1st element 
+  Object getLast() - get last 
+  Object get(int index) - get element at index 
+  void removeFirst(); - remove 1st element 
+  void removeLast(); - remove last element
+  void remove(Object ob); - remove selected object
+  void remove(int index); - remove element at index
+  int size() - return size of LinkedList
+  void clear() - delete all elements 
+  Iterator iterator(); - return all elements
+
+  problem with List - can't remove the duplicate elements, for that we
+                      have Set Interface, it has 2 sub classes - 
+                      HashSet & TreeSet.
+
+ 2- Set Interface -  remove all duplcate elements.
+
+ HashSet - it is collection of Object(Dynamic array), it remove all 
+           duplcate elements. it is a unsynchronized & Unordered Collection.
+
+  boolean add(Object ob)  - true if add else return false.
+  int size() - return size 
+  Iterator iterator();
+  boolean remove(Object ob); - remove object, if remove thn true else false 
+ 
+ ** can't sort elements
+ 
+ TreeSet - it is collection of Object(Dynamic array), it remove all 
+           duplcate elements & sort also. it is a unsynchronized &
+           & Ordered Collection.
+
+  boolean add(Object ob)  - true if add else return false.
+  int size() - return size 
+  boolean remove(Object ob); - remove object, if remove thn true else false 
+  Iterator iterator();
+
+ ** problem with Set - can't add elements with key Name. 
+
+ Map Interface - can add elements with keyname 
+
+  HashMap - it is a kind of dynamic array, where we can add elements 
+            with keyname & it remove all duplicate key name also. 
+            it is a unsynchronized & Unordered collection.
+
+  void put(Object keyname,Object keyValue)
+  Object get(Object keyname)
+  Set keySet(); - return all key names  
+  int size()
+
+    Map m = new HashMap();
+    Map<String,String> m = new HashMap<String,String>();
+    m.add("a1","Ankit");
+    m.add("a9","Pradeep");
+    m.add("a6","Mayank");
+    m.add("a1","Vivek");  
+
+    get("a1");  - a1 = "Vivek"
+
+        keyname,keyvalue
+    Map<Integer,String> m = new HashMap<Integer,String>();
+    m.add(12,"Ankit");
+
+    m.get(12);  12 = Ankit.
+
+        keyname,keyvalue
+    Map<Integer,Student> m = new HashMap<Integer,Student>();
+    m.add(12,e);
+   
+ ** can't sort elements with keyname. 
+
+  
+  TreeMap - it is a kind of dynamic array, where we can add elements with keyname.
+            it remove all duplicate key name & sort with keyname also. 
+            it is a unsynchronized collectrion & ordered collection.
+
+  void put(Object keyname,Object keyValue)
+  Object get(Object keyname)
+  Set keySet(); - return all key names  
+  int size()
+
+ ** HashMap & TreeMap - both r the unsynchronized collection.
+
+
+  Hashtable - it is a kind of dynamic array, where we can add elements
+              with keyname. it remove all duplicate key name. it is a 
+              synchronized & Unordered collection, part of java1 collection.
+             
+
+  void put(Object keyname,Object keyValue)
+  Object get(Object keyname)
+  int size()
+ 
+ Read only collection - 
+
+  Enumeration -  it is collection of objects., part of java1 collection.
+                 use with Vector, bcos Vector return all elements as 
+                 Enumeration object. 
+
+     methods - 
+
+       boolean hasMoreElements(); - return true if enumeration is not empty, if empty then 
+                                    return false.
+       Object nextElement() - return next element 
+
+  Iterator -  it is collection of objects. part of java2 collection  
+              use with ArrayList/LinkedList/HashSet/TreeSet.
+
+     methods - 
+
+       boolean hasNext(); - return true if Iterator is not empty, if empty then 
+                                    return false.
+       Object next() - return next element 
+  
+    Enumeration & Iterator both r the read only collections. 
+   

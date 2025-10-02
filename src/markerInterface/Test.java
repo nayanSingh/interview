@@ -1,0 +1,19 @@
+package markerInterface;
+
+public class Test
+{
+	public static void main(String[] args)
+		throws CloneNotSupportedException
+	{
+		A a = new A(20, "GeeksForGeeks");
+
+		// cloning 'a' and holding
+		// new cloned object reference in b
+
+		// down-casting as clone() return type is Object
+		A b = (A)a.clone();
+
+		System.out.println(b.i);
+		System.out.println(b.s);
+	}
+}

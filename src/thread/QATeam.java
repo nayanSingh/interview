@@ -1,0 +1,22 @@
+package thread;
+
+public class QATeam extends Thread{
+	
+	
+	QATeam(String name){
+		super(name);
+	}
+	
+	@Override
+	public void run() {
+		System.out.println("Task assigned to "+ Thread.currentThread().getName());
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		System.out.println("Task finished by "+ Thread.currentThread().getName());
+	}
+
+}

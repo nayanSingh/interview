@@ -1,0 +1,23 @@
+package testString;
+
+public class Test {
+	
+	public static void main(String[] args) {
+		
+		String a="abc";
+		String b="abc";
+		
+		System.out.println(a.equals(b));
+		System.out.println(a==b);
+		
+		String c=new String("xyz");
+		String d=new String("xyz");
+		System.out.println(c.equals(d));
+		System.out.println(c==d);
+	
+	}
+	
+	
+
+}
+
